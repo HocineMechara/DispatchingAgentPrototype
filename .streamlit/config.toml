@@ -1,0 +1,6 @@
+[server]
+# The app has no login: only reachable from this computer.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false

@@ -1,4 +1,4 @@
-"""Create demo tickets as JSON files."""
+"""Read and create demo tickets as JSON files."""
 
 import json
 import uuid
@@ -6,7 +6,14 @@ from datetime import datetime
 from pathlib import Path
 from typing import Literal, get_args
 
-Priority = Literal["hoch", "mittel", "niedrig"]
+Priority = Literal["high", "medium", "low"]
+
+
+def read_tickets(tickets_path: str) -> list[dict[str, str]]:
+    """Return all tickets, oldest first."""
+    files = Path(tickets_path).glob("Ticket_*.json")
+    tickets = [json.loads(file.read_text(encoding="utf-8")) for file in files]
+    return sorted(tickets, key=lambda ticket: ticket["createdAt"])
 
 
 def create_ticket(
@@ -36,7 +43,7 @@ def create_ticket(
         "title": title,
         "description": description,
         "priority": priority,
-        "status": "offen",
+        "status": "open",
     }
     path = Path(tickets_path) / f"Ticket_{ticket_id}.json"
     path.write_text(json.dumps(ticket, ensure_ascii=False, indent=2), encoding="utf-8")

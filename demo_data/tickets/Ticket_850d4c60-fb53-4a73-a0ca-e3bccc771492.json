@@ -1,0 +1,11 @@
+{
+  "ticketId": "850d4c60-fb53-4a73-a0ca-e3bccc771492",
+  "mailId": "M03",
+  "client": "Kunde B",
+  "ci": "PRN-0204",
+  "createdAt": "2026-12-29T13:03:36+01:00",
+  "title": "Printer PRN-0204 on 2nd floor not printing",
+  "description": "Anna Muster reports that printer PRN-0204 on the 2nd floor has not printed since this morning. The display shows 'Paper jam' although no paper is stuck. About ten people are affected.",
+  "priority": "medium",
+  "status": "open"
+}
