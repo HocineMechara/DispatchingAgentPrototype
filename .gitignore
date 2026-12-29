@@ -6,3 +6,14 @@ dispatching_log.json
 
 #Claude Instruktionen nicht ins git pushen
 claude.md
+
+# Automatisch erzeugte Python-Dateien
+__pycache__/
+.pytest_cache/
+
+# Virtuelle Umgebung
+.venv/
+
+# Streamlit-Anleitung fuer KI-Assistenten
+.agents/
+.claude/skills/
