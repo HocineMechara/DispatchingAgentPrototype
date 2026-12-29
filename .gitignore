@@ -9,7 +9,6 @@ claude.md
 
 # Automatisch erzeugte Python-Dateien
 __pycache__/
-.pytest_cache/
 
 # Virtuelle Umgebung
 .venv/
