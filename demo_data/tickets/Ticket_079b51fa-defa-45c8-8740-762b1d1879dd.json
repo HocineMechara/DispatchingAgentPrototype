@@ -1,0 +1,11 @@
+{
+  "ticketId": "079b51fa-defa-45c8-8740-762b1d1879dd",
+  "mailId": "M46",
+  "client": "Muster Bank",
+  "ci": "ORAPRD02",
+  "createdAt": "2026-12-29T17:10:11+01:00",
+  "title": "ORAPRD02: ORA-00257 archiver error, +FRA 100% full, PAYPRD unavailable to applications",
+  "description": "ORAPRD02 (Oracle Linux 8), database PAYPRD (19c), state CRITICAL. ORA-00257: Archiver error. Connect AS SYSDBA only until resolved. Archive destination +FRA is 100% full. Applications can no longer connect to PAYPRD. Alert received 19.01.2027 05:12.",
+  "priority": "high",
+  "status": "open"
+}
