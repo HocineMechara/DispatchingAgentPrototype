@@ -250,5 +250,75 @@
     "mailSender": "events@container-forum.example",
     "mailSubject": "Einladung: Webinar 'OpenShift Virtualization in der Praxis'",
     "body": "Guten Tag\n\nErfahren Sie in unserem kostenlosen Webinar am 4. Februar 2027, wie Sie virtuelle Maschinen und Container auf einer Plattform betreiben. Dauer: 45 Minuten, anschliessend Fragerunde.\n\nWir freuen uns auf Ihre Teilnahme."
+  },
+  {
+    "mailId": "M49",
+    "received": "2027-01-20T02:00:00+01:00",
+    "mailSender": "monitoring@alpen-versicherung.example",
+    "mailSubject": "INFO: WINAPP05 Defender signatures updated",
+    "body": "Host: WINAPP05 (Windows Server 2022)\nService: Microsoft Defender Antivirus\nState: INFO\nSecurity intelligence was updated successfully.\nNo action required."
+  },
+  {
+    "mailId": "M50",
+    "received": "2027-01-20T02:30:00+01:00",
+    "mailSender": "oracle@muster-bank.example",
+    "mailSubject": "INFO: ORADWH01 optimizer statistics job completed",
+    "body": "Host: ORADWH01\nDatabase: DWHPRD (19c)\nJob: GATHER_STATS_JOB\nStatus: SUCCEEDED\nDuration: 00:21:34\nObjects analyzed: 412"
+  },
+  {
+    "mailId": "M51",
+    "received": "2027-01-20T03:10:00+01:00",
+    "mailSender": "alertmanager@nordwerk.example",
+    "mailSubject": "INFO: k8s-prd certificate renewed for shop.nordwerk.example",
+    "body": "Cluster: k8s-prd (Kubernetes 1.32)\nNamespace: shop\nCertificate: shop-tls\ncert-manager renewed the certificate automatically.\nNew expiry date: 20.04.2027\nNo action required."
+  },
+  {
+    "mailId": "M52",
+    "received": "2027-01-20T04:00:00+01:00",
+    "mailSender": "monitoring@alpen-versicherung.example",
+    "mailSubject": "INFO: WINAPP05 Defender signatures updated",
+    "body": "Host: WINAPP05 (Windows Server 2022)\nService: Microsoft Defender Antivirus\nState: INFO\nSecurity intelligence was updated successfully.\nNo action required."
+  },
+  {
+    "mailId": "M53",
+    "received": "2027-01-20T05:30:00+01:00",
+    "mailSender": "postgres@nordwerk.example",
+    "mailSubject": "INFO: PGTST01 nightly VACUUM ANALYZE finished",
+    "body": "Host: PGTST01 (Debian 12)\nCluster: 16/main\nJob: vacuumdb --all --analyze\nResult: 9 databases processed, 0 errors\nDuration: 00:14:07"
+  },
+  {
+    "mailId": "M54",
+    "received": "2027-01-20T06:00:00+01:00",
+    "mailSender": "monitoring@alpen-versicherung.example",
+    "mailSubject": "INFO: WINAPP05 Defender signatures updated",
+    "body": "Host: WINAPP05 (Windows Server 2022)\nService: Microsoft Defender Antivirus\nState: INFO\nSecurity intelligence was updated successfully.\nNo action required."
+  },
+  {
+    "mailId": "M55",
+    "received": "2027-01-20T07:48:00+01:00",
+    "mailSender": "monitoring@nordwerk.example",
+    "mailSubject": "CRITICAL: PGPRD03 PostgreSQL connections 100%",
+    "body": "Host: PGPRD03 (RHEL 9)\nService: PostgreSQL connections\nState: CRITICAL\nConnections: 500 of 500 used\n\nFATAL: sorry, too many clients already\nThe ERP application reports failed logins since 07:41."
+  },
+  {
+    "mailId": "M56",
+    "received": "2027-01-20T08:05:00+01:00",
+    "mailSender": "thomas.meier@muster-bank.example",
+    "mailSubject": "Automatische Antwort: Abwesenheit",
+    "body": "Guten Tag\n\nIch bin bis und mit 29. Januar 2027 abwesend und lese meine E-Mails nicht. In dringenden Fällen wenden Sie sich bitte an mein Team.\n\nFreundliche Grüsse\nThomas Meier"
+  },
+  {
+    "mailId": "M57",
+    "received": "2027-01-20T08:30:00+01:00",
+    "mailSender": "news@bi-magazin.example",
+    "mailSubject": "BI-Magazin: 10 Tipps für schnellere Power BI Berichte",
+    "body": "In dieser Ausgabe: Datenmodelle verschlanken, DAX-Messungen optimieren und inkrementelle Aktualisierung richtig einsetzen. Jetzt online lesen.\n\nAbmelden: Link am Ende der Seite"
+  },
+  {
+    "mailId": "M58",
+    "received": "2027-01-20T09:00:00+01:00",
+    "mailSender": "change@muster-bank.example",
+    "mailSubject": "INFO: Change CHG-4417 on SQLTST02 completed",
+    "body": "Change: CHG-4417\nSystem: SQLTST02 (SQL Server 2022, test environment)\nActivity: Installation of the latest cumulative update\nResult: Successful, all checks passed. The change has been closed."
   }
 ]

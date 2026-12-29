@@ -1,0 +1,11 @@
+{
+  "ticketId": "378513d0-8aa7-401d-b852-a8e7b21aaff5",
+  "mailId": "M55",
+  "client": "Nordwerk",
+  "ci": "PGPRD03",
+  "createdAt": "2026-12-29T17:16:14+01:00",
+  "title": "PGPRD03: PostgreSQL connections at 100%, ERP logins failing",
+  "description": "PGPRD03 (RHEL 9), state CRITICAL: 500 of 500 PostgreSQL connections are used. Error: \"FATAL: sorry, too many clients already\". The ERP application reports failed logins since 07:41. Alert received 20.01.2027 07:48.",
+  "priority": "high",
+  "status": "open"
+}
