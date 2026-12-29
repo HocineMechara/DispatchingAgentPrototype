@@ -1,0 +1,11 @@
+{
+  "ticketId": "48f134e0-8d34-4d79-a64c-13a8de7833c4",
+  "mailId": "M19",
+  "client": "Muster Bank",
+  "ci": "DWH-GW01",
+  "createdAt": "2026-12-29T16:32:09+01:00",
+  "title": "Power BI refresh failing: gateway DWH-GW01 unreachable (deadline 11:00 on 18.01.)",
+  "description": "Reported by Sandra Keller (Finance Controlling): Power BI report 'Kreditportfolio Übersicht' in workspace 'Finance PROD' still shows Friday's figures. Last refresh: 'Error - gateway DWH-GW01 is not reachable'. The figures are needed today (18.01.2027) by 11:00 for executive management.",
+  "priority": "high",
+  "status": "open"
+}

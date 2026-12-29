@@ -1,0 +1,11 @@
+{
+  "ticketId": "f29f50c9-a740-418c-9d3d-a1c2a798d0b2",
+  "mailId": "M14",
+  "client": "Alpen Versicherung",
+  "ci": "ORAPRD01",
+  "createdAt": "2026-12-29T16:32:09+01:00",
+  "title": "RMAN level 0 backup failed for CRMPRD on ORAPRD01",
+  "description": "RMAN level 0 backup of database CRMPRD (19c) failed with exit code 1. Errors: RMAN-03009 (backup command failed on ORA_DISK_1), ORA-19809 (limit exceeded for recovery files), ORA-19804 (cannot reclaim 52428800 bytes from 536870912000 limit).",
+  "priority": "high",
+  "status": "open"
+}

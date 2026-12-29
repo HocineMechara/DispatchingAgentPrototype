@@ -1,0 +1,11 @@
+{
+  "ticketId": "cd359bc8-1f47-4b06-b7b5-272ec4a22a2b",
+  "mailId": "M21",
+  "client": "Alpen Versicherung",
+  "ci": "ocp-prd",
+  "createdAt": "2026-12-29T16:32:09+01:00",
+  "title": "claims-api in CrashLoopBackOff on ocp-prd",
+  "description": "Cluster ocp-prd (OpenShift 4.18), namespace claims-prod, pod claims-api-7c9d8f6b54-x2kqp: container claims-api is in CrashLoopBackOff with 14 restarts in the last 30 minutes. Alert severity: warning. Last log line: FATAL: password authentication failed for user \"claims_app\".",
+  "priority": "high",
+  "status": "open"
+}

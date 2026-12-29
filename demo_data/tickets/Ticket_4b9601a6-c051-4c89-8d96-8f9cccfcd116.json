@@ -1,0 +1,11 @@
+{
+  "ticketId": "4b9601a6-c051-4c89-8d96-8f9cccfcd116",
+  "mailId": "M23",
+  "client": "Nordwerk",
+  "ci": "Unknown",
+  "createdAt": "2026-12-29T16:36:14+01:00",
+  "title": "Database extremely slow (affected database unknown)",
+  "description": "Reported by Marco Brunner (marco.brunner@nordwerk.example) on 18.01.2027 at 08:35: the database has been extremely slow again since this morning, and he asks for it to be looked into. The email does not name the affected database, server or application; this needs to be clarified with him.",
+  "priority": "medium",
+  "status": "open"
+}

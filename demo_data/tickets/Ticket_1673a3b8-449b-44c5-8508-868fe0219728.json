@@ -1,0 +1,11 @@
+{
+  "ticketId": "1673a3b8-449b-44c5-8508-868fe0219728",
+  "mailId": "M31",
+  "client": "Alpen Versicherung",
+  "ci": "worker-04.ocp-prd",
+  "createdAt": "2026-12-29T16:32:09+01:00",
+  "title": "Node worker-04 NotReady on ocp-prd (resolved 10:25, check cause)",
+  "description": "Cluster ocp-prd (OpenShift 4.18): node worker-04.ocp-prd was NotReady for more than 15 minutes; 23 pods were being rescheduled. Alert severity: critical. A follow-up email (M32, 10:25) reports that the node is Ready again.",
+  "priority": "medium",
+  "status": "open"
+}

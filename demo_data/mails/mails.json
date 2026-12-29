@@ -152,5 +152,33 @@
     "mailSender": "monitoring@nordwerk.example",
     "mailSubject": "PROBLEM: PGPRD01 Filesystem /pgdata 92% belegt",
     "body": "Host: PGPRD01 (RHEL 9)\nPrüfpunkt: Filesystem /pgdata\nBelegung: 92% (736 GB von 800 GB)\nSchwellwert von 90% überschritten."
+  },
+  {
+    "mailId": "M35",
+    "received": "2027-01-18T14:50:00+01:00",
+    "mailSender": "monitoring@nordwerk.example",
+    "mailSubject": "CRITICAL: PGPRD02 replication lag 47 min",
+    "body": "Host: PGPRD02 (RHEL 9)\nService: PostgreSQL streaming replication\nState: CRITICAL\nStandby PGPRD02 is 47 minutes behind primary PGPRD01 (threshold: 10 minutes).\nLast error: requested WAL segment 0000000100000A3F000000C2 has already been removed"
+  },
+  {
+    "mailId": "M36",
+    "received": "2027-01-18T15:05:00+01:00",
+    "mailSender": "monitoring@muster-bank.example",
+    "mailSubject": "OK: DWH-GW01 Power BI Gateway wieder erreichbar",
+    "body": "Host: DWH-GW01 (Windows Server 2022)\nPrüfpunkt: Dienst 'On-premises data gateway'\nStatus: OK\nDer Dienst läuft wieder. Die geplanten Aktualisierungen im Arbeitsbereich 'Finance PROD' waren erfolgreich."
+  },
+  {
+    "mailId": "M37",
+    "received": "2027-01-18T15:20:00+01:00",
+    "mailSender": "julia.wyss@alpen-versicherung.example",
+    "mailSubject": "Neuer Mitarbeiter: Zugriff auf Linux-Server LNXAPP07",
+    "body": "Guten Tag\n\nAb dem 1. Februar 2027 verstärkt Tim Gerber unser Applikationsteam. Bitte richtet für ihn einen persönlichen SSH-Zugang auf LNXAPP07 ein, mit denselben Rechten wie die übrigen Mitglieder der Gruppe 'appops'.\n\nDie Freigabe durch unseren Sicherheitsverantwortlichen liegt vor, Ticket-Nr. intern: SEC-2291.\n\nVielen Dank und freundliche Grüsse\nJulia Wyss\nTeamleiterin Applikationen"
+  },
+  {
+    "mailId": "M38",
+    "received": "2027-01-18T18:15:00+01:00",
+    "mailSender": "oracle@alpen-versicherung.example",
+    "mailSubject": "FAILED: RMAN backup ORAPRD01 / CRMPRD (retry)",
+    "body": "Host: ORAPRD01\nDatabase: CRMPRD (19c)\nJob: RMAN level 0 (automatic retry)\n\nRMAN-03009: failure of backup command on ORA_DISK_1 channel\nORA-19809: limit exceeded for recovery files\nORA-19804: cannot reclaim 52428800 bytes disk space from 536870912000 limit\n\nRecovery Manager complete. Exit code 1"
   }
 ]

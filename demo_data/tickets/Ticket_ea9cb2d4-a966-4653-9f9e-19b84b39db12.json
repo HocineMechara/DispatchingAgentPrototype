@@ -1,0 +1,11 @@
+{
+  "ticketId": "ea9cb2d4-a966-4653-9f9e-19b84b39db12",
+  "mailId": "M15",
+  "client": "Muster Bank",
+  "ci": "SQLPRD02",
+  "createdAt": "2026-12-29T16:32:09+01:00",
+  "title": "Availability group AG_CORE not synchronizing on SQLPRD02",
+  "description": "SQL Server Always On: replica SQLPRD02 in availability group AG_CORE is NOT SYNCHRONIZING. Database: CoreBanking. Log send queue: 18432 MB. Automatic failover is currently not possible.",
+  "priority": "high",
+  "status": "open"
+}

@@ -1,0 +1,11 @@
+{
+  "ticketId": "a73ded53-166e-464b-afdf-fd6fd37850a9",
+  "mailId": "M37",
+  "client": "Alpen Versicherung",
+  "ci": "LNXAPP07",
+  "createdAt": "2026-12-29T16:45:21+01:00",
+  "title": "SSH access on LNXAPP07 for new employee Tim Gerber (from 01.02.2027)",
+  "description": "Requested by Julia Wyss (Team Lead Applications): set up a personal SSH access on LNXAPP07 for Tim Gerber, who joins the application team on 01.02.2027, with the same rights as the other members of group 'appops'. The requester states that approval from their security officer exists, internal ticket no. SEC-2291.",
+  "priority": "medium",
+  "status": "open"
+}

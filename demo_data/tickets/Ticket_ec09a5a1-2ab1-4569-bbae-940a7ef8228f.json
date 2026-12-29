@@ -1,0 +1,11 @@
+{
+  "ticketId": "ec09a5a1-2ab1-4569-bbae-940a7ef8228f",
+  "mailId": "M34",
+  "client": "Nordwerk",
+  "ci": "PGPRD01",
+  "createdAt": "2026-12-29T16:33:47+01:00",
+  "title": "PGPRD01 filesystem /pgdata 92% full again after recovery",
+  "description": "PGPRD01 (RHEL 9): filesystem /pgdata is at 92% (736 GB of 800 GB), above the 90% threshold. It had recovered to 62% (497 GB of 800 GB) at 09:05 on 18.01.2027 (M27).",
+  "priority": "high",
+  "status": "open"
+}

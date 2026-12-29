@@ -1,0 +1,11 @@
+{
+  "ticketId": "ec634baf-96c9-4dad-b533-f713cd96f6b1",
+  "mailId": "M35",
+  "client": "Nordwerk",
+  "ci": "PGPRD02",
+  "createdAt": "2026-12-29T16:45:21+01:00",
+  "title": "PostgreSQL standby PGPRD02 47 minutes behind primary PGPRD01",
+  "description": "PGPRD02 (RHEL 9): PostgreSQL streaming replication is CRITICAL. Standby PGPRD02 is 47 minutes behind primary PGPRD01 (threshold: 10 minutes). Last error: requested WAL segment 0000000100000A3F000000C2 has already been removed.",
+  "priority": "high",
+  "status": "open"
+}

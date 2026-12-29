@@ -1,0 +1,11 @@
+{
+  "ticketId": "b7f2b00b-625f-4606-9641-a0d7c3eb7054",
+  "mailId": "M33",
+  "client": "Muster Bank",
+  "ci": "WINAPP03",
+  "createdAt": "2026-12-29T16:32:09+01:00",
+  "title": "MSSQLSERVER service stopped on WINAPP03 (disk full error)",
+  "description": "WINAPP03 (Windows Server 2022): service MSSQLSERVER is stopped (CRITICAL). Last event: 17053 - Operating system error 112 (There is not enough space on the disk.).",
+  "priority": "high",
+  "status": "open"
+}

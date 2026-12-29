@@ -1,0 +1,11 @@
+{
+  "ticketId": "87bd29fa-5af3-4ae9-83d7-44d986e4cfbe",
+  "mailId": "M16",
+  "client": "Nordwerk",
+  "ci": "PGPRD01",
+  "createdAt": "2026-12-29T16:32:09+01:00",
+  "title": "PGPRD01 filesystem /pgdata 91% full",
+  "description": "PGPRD01 (RHEL 9): filesystem /pgdata is at 91% (455 GB of 500 GB), above the 90% threshold.",
+  "priority": "high",
+  "status": "open"
+}
