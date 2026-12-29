@@ -8,6 +8,9 @@ import streamlit as st
 from agent_framework import Message
 
 import agent
+from logo import LOGO
+
+AVATARS = {"user": ":material/person:", "assistant": ":material/support_agent:"}
 
 st.set_page_config(page_title="Dispatching Agent", page_icon=":material/support_agent:")
 
@@ -58,7 +61,7 @@ def show_message(message: dict[str, str]) -> None:
     elif message["role"] == "info":
         st.caption(message["text"])
     else:
-        with st.chat_message(message["role"]):
+        with st.chat_message(message["role"], avatar=AVATARS[message["role"]]):
             st.markdown(message["text"])
 
 
@@ -124,8 +127,9 @@ chat = st.session_state.chat
 st.title("Dispatching Agent")
 
 with st.sidebar:
+    st.image(LOGO, width=220, alt="dbi services by Sequotech")
     st.header("Mailbox")
-    auto_run = st.toggle("Auto Run", help="Checks the mailbox regularly while this page is open.")
+    auto_run = st.toggle("Auto Run", value=True, help="Checks the mailbox regularly while this page is open.")
     interval = st.number_input("Interval (minutes)", min_value=1, value=agent.CONFIG["autoRunIntervalMinutes"], step=1)
     timer_area = st.container()
 

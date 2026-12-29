@@ -46,8 +46,19 @@ def fake(tmp_path, monkeypatch):
     return fake_agent
 
 
-def test_agent_continues_only_after_all_decisions(fake):
+@pytest.fixture
+def manual_app(fake, monkeypatch):
+    """App with Auto Run switched off before the first mailbox check."""
+    monkeypatch.setattr(agent, "MAILS_PATH", agent.MAILS_PATH + ".empty")
+    Path(agent.MAILS_PATH).write_text("[]", encoding="utf-8")
     app = AppTest.from_file(APP).run()
+    app.toggle[0].set_value(False).run()
+    monkeypatch.setattr(agent, "MAILS_PATH", agent.MAILS_PATH.removesuffix(".empty"))
+    return app
+
+
+def test_agent_continues_only_after_all_decisions(fake, manual_app):
+    app = manual_app
     assert not app.exception and fake.inputs == []
 
     app.chat_input[0].set_value("Process the new emails").run()
@@ -65,7 +76,7 @@ def test_agent_continues_only_after_all_decisions(fake):
 
 def test_auto_run_waits_for_approvals_and_interval(fake):
     app = AppTest.from_file(APP).run()
-    app.toggle[0].set_value(True).run()
+    assert app.toggle[0].value is True and app.number_input[0].value == 15
     assert len(fake.inputs) == 1 and "M1, M2" in fake.inputs[0]
 
     chat = app.session_state.chat
@@ -79,17 +90,17 @@ def test_auto_run_waits_for_approvals_and_interval(fake):
     checked = chat.last_check
     app.run()
     assert chat.last_check == checked  # not due yet
-    chat.last_check -= timedelta(minutes=6)
+    chat.last_check -= timedelta(minutes=16)
     app.run()
     assert chat.last_check > checked and len(fake.inputs) == 2
     assert not app.exception
 
 
-def test_failed_run_is_shown(fake, monkeypatch):
+def test_failed_run_is_shown(fake, manual_app, monkeypatch):
     async def fail(agent_input, session):
         raise RuntimeError("no connection")
 
     monkeypatch.setattr(fake, "run", fail)
-    app = AppTest.from_file(APP).run()
+    app = manual_app
     app.chat_input[0].set_value("Hello").run()
     assert "no connection" in app.error[0].value and not app.exception

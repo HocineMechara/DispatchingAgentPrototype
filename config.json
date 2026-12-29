@@ -3,7 +3,7 @@
   "mailsPath": "demo_data/mails/mails.json",
   "ticketsPath": "demo_data/tickets",
   "ignoreApprovalThreshold": 3,
-  "autoRunIntervalMinutes": 5,
+  "autoRunIntervalMinutes": 15,
   "agentConfig": {
     "model": "anthropic/claude-sonnet-5.6",
     "agentInstructions": [
