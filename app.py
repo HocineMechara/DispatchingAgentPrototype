@@ -4,7 +4,7 @@ import asyncio
 from datetime import datetime, timedelta
 from types import SimpleNamespace
 
-import streamlit as st
+import streamlit as st ##Streamlit für frontend
 from agent_framework import Message
 
 import agent
@@ -12,7 +12,7 @@ from logo import LOGO
 
 AVATARS = {"user": ":material/person:", "assistant": ":material/support_agent:"}
 
-st.set_page_config(page_title="Dispatching Agent", page_icon=":material/support_agent:")
+st.set_page_config(page_title="dbi services: Dispatching Agent", page_icon=":material/support_agent:")
 
 
 def new_chat() -> SimpleNamespace:
@@ -126,6 +126,7 @@ chat = st.session_state.chat
 
 st.title("Dispatching Agent")
 
+##Side bar erstellen in streamlit mit Auto check Option, intervall etc.
 with st.sidebar:
     st.image(LOGO, width=220, alt="dbi services by Sequotech")
     st.header("Mailbox")
@@ -136,6 +137,7 @@ with st.sidebar:
 for message in chat.messages:
     show_message(message)
 
+##Anzeigen offene Requests (fehlende Entscheidungen des Dispatchers)
 open_requests = [request for request in chat.pending if request.id not in chat.responses]
 for request in open_requests:
     show_approval(chat, request)

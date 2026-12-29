@@ -29,6 +29,10 @@ def write_log_entry(
     received: str,
     mail_type: str = "",
     alert_key: str = "",
+    client: str = "",
+    ci: str = "",
+    event: str = "",
+    priority: str = "",
 ) -> dict[str, str]:
     """Append one decision to the log and return the new entry. Existing entries stay unchanged."""
     if action not in get_args(Action):
@@ -46,6 +50,10 @@ def write_log_entry(
         "received": received,
         "mailType": mail_type,
         "alertKey": alert_key,
+        "client": client,
+        "ci": ci,
+        "event": event,
+        "priority": priority,
     }
     entries = read_log(log_path)
     entries.append(entry)

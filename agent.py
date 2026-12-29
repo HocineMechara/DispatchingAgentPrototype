@@ -1,5 +1,5 @@
-"""Agent setup: connects model, instructions and tools."""
 
+"""Agent setup: connects model, instructions and tools."""
 import json
 import os
 from datetime import datetime
@@ -19,7 +19,7 @@ LOG_PATH = str(BASE_DIR / CONFIG["logPath"])
 MAILS_PATH = str(BASE_DIR / CONFIG["mailsPath"])
 TICKETS_PATH = str(BASE_DIR / CONFIG["ticketsPath"])
 
-# The framework runs approved tools in parallel; without the lock, log entries get lost. -> Race Condition während dem testing.
+# The framework runs approved tools in parallel; without the lock, log entries get lost. -> Race Condition während dem testing - mutex setzen
 _LOG_LOCK = Lock()
 
 # Tool name -> action in the log
@@ -38,8 +38,10 @@ def _log_decision(
     ci: str = "",
     event: str = "",
     affected_object: str = "",
+    client: str = "",
+    priority: str = "",
 ) -> None:
-    """Log a decision. Subject, sender and time come from the mail file, not from the model."""
+    """Log a decision. Subject, sender and time come from the mail, not from the model."""
     mail = next((m for m in mail_functions.read_mails(MAILS_PATH) if m["mailId"] == mail_id), None)
     if mail is None:
         raise ValueError(f"Unknown mailId: {mail_id!r}")
@@ -57,7 +59,7 @@ def _log_decision(
             raise PermissionError("Approval required: this message was ignored repeatedly.")
         log_functions.write_log_entry(
             LOG_PATH, mail_id, mail["mailSubject"], mail["mailSender"], action, justification, approval,
-            mail["received"], mail_type, alert_key,
+            mail["received"], mail_type, alert_key, client, ci, event, priority,
         )
 
 
@@ -89,6 +91,7 @@ def create_ticket(
     mail_id: str,
     client: str,
     ci: str,
+    event: Event,
     title: str,
     description: str,
     priority: ticket_functions.Priority,
@@ -101,10 +104,13 @@ def create_ticket(
 
     client: the customer the email belongs to.
     ci: the affected configuration item, e.g. "SRV-DB01". Use "Unknown" if the email does not name it.
+    event: kind of event.
     justification: short reason for the decision.
     """
     # Only runs after approval. The log entry is written before the ticket.
-    _log_decision(mail_id, "Create Ticket", justification, "Yes")
+    _log_decision(
+        mail_id, "Create Ticket", justification, "Yes", ci=ci, event=event, client=client, priority=priority
+    )
     return ticket_functions.create_ticket(TICKETS_PATH, mail_id, client, ci, title, description, priority)
 
 
@@ -153,7 +159,9 @@ def answer_approval(request: Content, approved: bool) -> Content:
         arguments = request.function_call.parse_arguments()
         try:
             _log_decision(
-                arguments["mail_id"], ACTIONS[request.function_call.name], arguments["justification"], "Rejected"
+                arguments["mail_id"], ACTIONS[request.function_call.name], arguments["justification"], "Rejected",
+                ci=arguments.get("ci", ""), event=arguments.get("event", ""),
+                client=arguments.get("client", ""), priority=arguments.get("priority", ""),
             )
         except (KeyError, ValueError):
             pass  # invalid call, e.g. unknown mail: nothing to log, but rejecting must always work
@@ -179,5 +187,5 @@ def create_agent() -> Agent:
         disable_mode=True,
         disable_file_memory=True,
         disable_web_search=True,
-        disable_tool_auto_approval=True,  # no "don't ask again" approvals
+        disable_tool_auto_approval=True,
     )
